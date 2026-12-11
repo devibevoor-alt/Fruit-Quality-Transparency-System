@@ -95,7 +95,7 @@
           <div class="stats-grid" id="retailerStats"></div>
           <div class="content-card">
             <div class="card-head"><div><span class="eyebrow">INVENTORY</span><h2>Available batches</h2></div><div class="table-tools"><input id="batchSearch" class="search-input" placeholder="⌕  Search Fruit ID"><select id="fruitFilter"><option value="">All fruits</option></select></div></div>
-            <div class="table-wrap"><table><thead><tr><th>FRUIT / ID</th><th>BATCH</th><th>QUANTITY</th><th>FRESHNESS</th><th>GRADE</th><th>ACTIONS</th></tr></thead><tbody id="batchTable"></tbody></table></div>
+            <div class="table-wrap"><table><thead><tr><th>FRUIT</th><th>FRUIT ID</th><th>BATCH ID</th><th>QUANTITY</th><th>FRESHNESS</th><th>GRADE</th><th>ACTIONS</th></tr></thead><tbody id="batchTable"></tbody></table></div>
             <div id="emptyBatches" class="empty-state hidden">No batches yet. Add your first fruit batch to get started.</div>
           </div>
         </section>
@@ -136,7 +136,7 @@
       </form>
     </div>
   </div>
-  <div id="qrModal" class="modal-backdrop hidden"><div class="modal qr-modal"><button class="close-btn modal-x" id="closeQr">×</button><div class="qr-success">✓</div><span class="eyebrow">BATCH LABEL READY</span><h2>QR code generated</h2><p class="muted">Download or print this label and attach it to the matching fruit basket.</p><div id="qrCode"></div><strong id="qrBatchLabel"></strong><div class="qr-actions"><button class="btn btn-primary" id="downloadQr">Download QR</button><button class="btn btn-outline" id="printQr">Print label</button></div><button class="text-button" id="viewReportFromQr">View quality report →</button></div></div>
+  <div id="qrModal" class="modal-backdrop hidden"><div class="modal qr-modal"><button class="close-btn modal-x" id="closeQr">×</button><div class="qr-success">✓</div><span class="eyebrow">BATCH LABEL READY</span><h2>QR code generated</h2><p class="muted">Download or print this label and attach it to the matching fruit basket.</p><div id="qrCode"></div><strong id="qrBatchLabel"></strong><div class="qr-actions"><button class="btn btn-primary" id="downloadQr">Download QR</button><button class="btn btn-outline" id="printQr">Print label</button></div></div></div>
   <div id="detailModal" class="modal-backdrop hidden"><div class="modal detail-modal"><button class="close-btn modal-x" id="closeDetail">×</button><div id="detailContent"></div></div></div>
   <script src="app.js"></script>
 </body>
