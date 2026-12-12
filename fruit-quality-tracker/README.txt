@@ -18,3 +18,4 @@ NOTES:
 - Farmer, Retailer and Customer workspaces are separated by the selected role in the interface. This frontend-only role selection is not a security boundary; real account authentication and permissions require a backend.
 - Internet is required to load Google Fonts and the CDN libraries used for QR, charts and scanning.
 - Clear browser localStorage to reset sample data if required.
+
