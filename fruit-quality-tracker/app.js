@@ -50,7 +50,32 @@ function deleteBatch(id){if(confirm('Delete batch '+id+'? This cannot be undone.
 function viewBatch(id){let b=batches.find(x=>x.id===id);if(!b)return;$('detailContent').innerHTML=`<span class="eyebrow">BATCH DETAILS</span><h2 style="font:700 23px Manrope">${fruitEmoji(b.fruit)} ${esc(b.fruit)} <span class="grade grade-${b.grade}">Grade ${b.grade}</span></h2><p class="muted">${esc(b.id)} · ${esc(b.batch)} · ${esc(b.variety)}</p><div class="report-grid">${reportItems(b)}</div><div class="report-brix"><b>Brix information</b><p>Samples: ${b.readings.map(x=>x.toFixed(1)+'°Bx').join(' · ')}<br>Average: ${b.sweetness}°Bx</p></div><div class="detail-actions"><button class="btn btn-outline" onclick="openQr('${b.id}')">Download QR</button><button class="btn btn-primary" onclick="editBatch('${b.id}');$('detailModal').classList.add('hidden')">Edit batch</button></div>`;$('detailModal').classList.remove('hidden')}
 $('closeDetail').onclick=()=>$('detailModal').classList.add('hidden');$('detailModal').onclick=e=>{if(e.target===$('detailModal'))$('detailModal').classList.add('hidden')};
 function reportItems(b){return [['Shelf life',b.shelfLife],['Packaging date',b.packagingDate],['Storage temperature',b.storageTemp+' °C'],['Freshness',b.freshness],['Sweetness',b.sweetness+' °Bx'],['Quality grade','Grade '+b.grade],['Fruit variety',b.variety],['Fruit ID',b.id],['Batch ID',b.batch],['Supplier / Farmer',b.supplier]] .map(([k,v])=>`<div class="report-item"><small>${k}</small><strong>${esc(v)}</strong></div>`).join('')}
-function renderFarmer(){const body=$('farmerTable'),q=($('farmerBatchSearch')?.value||'').trim().toLowerCase(),rows=batches.filter(b=>(b.batch||'').toLowerCase().includes(q));if(!rows.length){body.innerHTML='';$('farmerEmpty').classList.remove('hidden');$('farmerEmpty').textContent=q?'No batch matches that Batch ID.':'No fruit batches are available yet. Batches added by the retailer will appear here individually.';return}$('farmerEmpty').classList.add('hidden');body.innerHTML=rows.map(b=>{const farmerPrice=Number(b.farmerPrice)||0,retailPrice=Number(b.retailPrice)||0,qty=Number(b.quantity)||0,profitPerKg=retailPrice-farmerPrice,margin=farmerPrice>0?profitPerKg/farmerPrice*100:0,totalBatchProfit=profitPerKg*qty;return `<tr><td><div class="fruit-cell"><span class="fruit-thumb">${fruitEmoji(b.fruit)}</span><div><strong>${esc(b.fruit)}</strong><small>${esc(b.id)} · ${esc(b.variety)}</small></div></div></td><td>${esc(b.batch||'—')}</td><td>${esc(b.retailer||'—')}</td><td>${qty.toLocaleString('en-IN')} kg</td><td><span class="grade grade-${esc(b.grade)}">Grade ${esc(b.grade)}</span></td><td>${Number(b.sweetness||0).toFixed(1)} °Bx</td><td>₹${farmerPrice.toFixed(2)}</td><td><strong>₹${retailPrice.toFixed(2)}</strong></td><td><b>₹${profitPerKg.toFixed(2)}</b></td><td><b>${margin.toFixed(1)}%</b></td><td><b>₹${totalBatchProfit.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></td></tr>`}).join('')}
+function renderFarmer(){
+ const body=$('farmerTable');
+ const fruitIdQuery=($('farmerFruitIdSearch')?.value||'').trim().toLowerCase();
+ const varietyQuery=($('farmerVarietySearch')?.value||'').trim().toLowerCase();
+ const batchQuery=($('farmerBatchSearch')?.value||'').trim().toLowerCase();
+ const rows=batches.filter(b=>
+  String(b.id||'').toLowerCase().includes(fruitIdQuery)&&
+  String(b.variety||'').toLowerCase().includes(varietyQuery)&&
+  String(b.batch||'').toLowerCase().includes(batchQuery)
+ );
+ if(!rows.length){
+  body.innerHTML='';
+  $('farmerEmpty').classList.remove('hidden');
+  const hasSearch=fruitIdQuery||varietyQuery||batchQuery;
+  $('farmerEmpty').textContent=hasSearch?'No batches match the search details.':'No fruit batches are available yet. Batches added by the retailer will appear here individually.';
+  return;
+ }
+ $('farmerEmpty').classList.add('hidden');
+ body.innerHTML=rows.map(b=>{
+  const farmerPrice=Number(b.farmerPrice)||0,retailPrice=Number(b.retailPrice)||0,qty=Number(b.quantity)||0;
+  const profitPerKg=retailPrice-farmerPrice,margin=farmerPrice>0?profitPerKg/farmerPrice*100:0,totalBatchProfit=profitPerKg*qty;
+  return `<tr><td><div class="fruit-cell"><span class="fruit-thumb">${fruitEmoji(b.fruit)}</span><strong>${esc(b.fruit)}</strong></div></td><td><strong>${esc(b.id||'—')}</strong></td><td>${esc(b.variety||'—')}</td><td>${esc(b.batch||'—')}</td><td>${esc(b.retailer||'—')}</td><td>${qty.toLocaleString('en-IN')} kg</td><td><span class="grade grade-${esc(b.grade)}">Grade ${esc(b.grade)}</span></td><td>${Number(b.sweetness||0).toFixed(1)} °Bx</td><td>₹${farmerPrice.toFixed(2)}</td><td><strong>₹${retailPrice.toFixed(2)}</strong></td><td><b>₹${profitPerKg.toFixed(2)}</b></td><td><b>${margin.toFixed(1)}%</b></td><td><b>₹${totalBatchProfit.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}</b></td></tr>`;
+ }).join('');
+}
+$('farmerFruitIdSearch').addEventListener('input',renderFarmer);
+$('farmerVarietySearch').addEventListener('input',renderFarmer);
 $('farmerBatchSearch').addEventListener('input',renderFarmer);
 $('lookupBatch').onclick=()=>{let id=$('manualBatchId').value.trim();if(!id)return toast('Enter a batch ID first.');showReport(id)};
 function showReport(id){let b=batches.find(x=>x.id.toLowerCase()===id.toLowerCase()||x.batch.toLowerCase()===id.toLowerCase());$('qualityReport').classList.remove('hidden');if(!b){$('qualityReport').innerHTML='<div class="empty-state">We could not find a batch with that ID. Please check the label and try again.</div>';return}$('qualityReport').innerHTML=`<div class="report-header"><div><span class="eyebrow">VERDANT QUALITY PASSPORT</span><h2>${fruitEmoji(b.fruit)} ${esc(b.fruit)} · ${esc(b.variety)}</h2><div class="report-meta">Fruit ID: ${esc(b.id)} &nbsp; / &nbsp; Batch: ${esc(b.batch)} &nbsp; / &nbsp; Supplier: ${esc(b.supplier)}</div></div><span class="grade grade-${b.grade}">Grade ${b.grade}</span></div><div class="report-grid">${[['Shelf life',b.shelfLife],['Packaging date',b.packagingDate],['Storage temperature',b.storageTemp+' °C'],['Freshness',b.freshness],['Sweetness',b.sweetness+' °Bx'],['Quality grade','Grade '+b.grade]].map(([k,v])=>`<div class="report-item"><small>${k}</small><strong>${esc(v)}</strong></div>`).join('')}</div><details class="report-brix"><summary>Brix information · View sample readings</summary><p>Individual readings: ${b.readings.map(x=>x.toFixed(1)+' °Bx').join(' · ')}<br><b>Average Brix: ${b.sweetness} °Bx</b></p></details><p class="muted" style="font-size:10px;margin-top:15px">This report shows the information recorded for this specific batch.</p>`;$('qualityReport').scrollIntoView({behavior:'smooth',block:'start'})}
