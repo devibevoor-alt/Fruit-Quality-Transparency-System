@@ -19,3 +19,4 @@ NOTES:
 - Internet is required to load Google Fonts and the CDN libraries used for QR, charts and scanning.
 - Clear browser localStorage to reset sample data if required.
 
+
