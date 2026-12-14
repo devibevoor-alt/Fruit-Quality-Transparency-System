@@ -65,10 +65,6 @@
           <button class="nav-item" data-page="farmer"><span>♧</span> Farmer</button>
           <button class="nav-item" data-page="customer"><span>⌕</span> Customer portal</button>
         </nav>
-        <div class="sidebar-bottom">
-          <div class="sidebar-help"><div class="help-icon">✳</div><strong>Growing trust</strong><p>Clear information makes better choices.</p></div>
-          <button class="nav-item logout" id="logoutBtn"><span>↪</span> Sign out</button>
-        </div>
       </aside>
       <div class="main-area">
         <header class="topbar">
@@ -98,11 +94,12 @@
             <div class="table-wrap"><table><thead><tr><th>FRUIT</th><th>FRUIT ID</th><th>BATCH ID</th><th>QUANTITY</th><th>FRESHNESS</th><th>GRADE</th><th>ACTIONS</th></tr></thead><tbody id="batchTable"></tbody></table></div>
             <div id="emptyBatches" class="empty-state hidden">No batches yet. Add your first fruit batch to get started.</div>
           </div>
+          <div class="page-signout-wrap"><button class="nav-item logout page-signout" type="button"><span>↪</span> Sign out</button></div>
         </section>
 
         <section id="farmerPage" class="page-content hidden">
           <div class="page-intro"><div><span class="eyebrow">FARMER WORKSPACE</span><h1>Batch-wise <em>price & profit.</em></h1><p>See the retailer's selling price and the profit margin calculated separately for each fruit batch.</p></div><span class="date-chip">◷ Batch-wise details</span></div>
-          <div class="content-card"><div class="card-head"><div><span class="eyebrow">INDIVIDUAL BATCH DETAILS</span><h2>Retail price and profit margin by batch</h2></div><div class="table-tools"><input id="farmerFruitIdSearch" class="search-input" placeholder="⌕  Search by Fruit ID"><input id="farmerVarietySearch" class="search-input" placeholder="⌕  Search by Fruit Variety"><input id="farmerBatchSearch" class="search-input" placeholder="⌕  Search by Batch ID"></div></div><div class="table-wrap"><table><thead><tr><th>FRUIT</th><th>FRUIT ID</th><th>FRUIT VARIETY</th><th>BATCH ID</th><th>RETAILER</th><th>QUANTITY</th><th>GRADE</th><th>AVG. BRIX</th><th>FARMER PRICE / KG</th><th>RETAIL PRICE / KG</th><th>PROFIT / KG</th><th>PROFIT MARGIN</th><th>TOTAL BATCH PROFIT</th></tr></thead><tbody id="farmerTable"></tbody></table></div><div id="farmerEmpty" class="empty-state hidden">No fruit batches are available yet. Batches added by the retailer will appear here individually.</div><p class="muted small" style="margin:14px 0 0">Calculation for each batch: Profit/kg = Retail selling price − Farmer purchase price. Profit margin = (Profit/kg ÷ Farmer purchase price) × 100.</p></div>
+          <div class="content-card"><div class="card-head"><div><span class="eyebrow">INDIVIDUAL BATCH DETAILS</span><h2>Retail price and profit margin by batch</h2></div><div class="table-tools farmer-search-tools"><input id="farmerFruitIdSearch" class="search-input" type="search" aria-label="Search by Fruit ID" placeholder="Search by Fruit ID"><input id="farmerVarietySearch" class="search-input" type="search" aria-label="Search by Fruit Variety" placeholder="Search by Fruit Variety"><input id="farmerBatchSearch" class="search-input" type="search" aria-label="Search by Batch ID" placeholder="Search by Batch ID"></div></div><div class="table-wrap"><table><thead><tr><th>FRUIT</th><th>FRUIT ID</th><th>FRUIT VARIETY</th><th>BATCH ID</th><th>RETAILER</th><th>QUANTITY</th><th>GRADE</th><th>AVG. BRIX</th><th>FARMER PRICE / KG</th><th>RETAIL PRICE / KG</th><th>PROFIT / KG</th><th>PROFIT MARGIN</th><th>TOTAL BATCH PROFIT</th></tr></thead><tbody id="farmerTable"></tbody></table></div><div id="farmerEmpty" class="empty-state hidden">No fruit batches are available yet. Batches added by the retailer will appear here individually.</div><p class="muted small" style="margin:14px 0 0">Calculation for each batch: Profit/kg = Retail selling price − Farmer purchase price. Profit margin = (Profit/kg ÷ Farmer purchase price) × 100.</p></div><div class="page-signout-wrap"><button class="nav-item logout page-signout" type="button"><span>↪</span> Sign out</button></div>
         </section>
 
         <section id="customerPage" class="page-content hidden">
@@ -115,6 +112,7 @@
           <div class="content-card reviews-card"><div class="card-head"><div><span class="eyebrow">COMMUNITY VOICES</span><h2>Customer reviews</h2><p class="muted">Share your experience with a fruit batch.</p></div><div class="rating-summary" id="ratingSummary">— <small>Average rating</small></div></div>
             <form id="reviewForm" class="review-form"><label>Signed-in customer<input id="reviewName" required placeholder="Name" readonly></label><label>Fruit name<input id="reviewFruit" required placeholder="e.g. Apple"></label><label>Fruit / Batch ID<input id="reviewBatch" placeholder="Optional"></label><label>Rating<select id="reviewRating"><option value="5">★★★★★ · Excellent</option><option value="4">★★★★ · Good</option><option value="3">★★★ · Average</option><option value="2">★★ · Fair</option><option value="1">★ · Poor</option></select></label><label class="review-comment">Your review<textarea id="reviewComment" rows="2" required placeholder="How was the fruit?"></textarea></label><button class="btn btn-primary">Submit review</button></form><div id="reviewsList" class="reviews-list"></div>
           </div>
+          <div class="page-signout-wrap"><button class="nav-item logout page-signout" type="button"><span>↪</span> Sign out</button></div>
         </section>
       </div>
     </section>
