@@ -126,3 +126,346 @@ body{background:radial-gradient(ellipse at 8% 5%,#fff0cf 0,transparent 25%),radi
 #farmerPage .card-head{align-items:center;flex-wrap:wrap}#farmerBatchSearch{width:min(290px,100%);border-radius:13px;background:#fbfff8}
 #reviewName[readonly]{background:linear-gradient(110deg,#f0f8e9,#f1fbf6);color:#2e694a;border-color:#d7e9d6;cursor:default}
 @media(max-width:760px){.auth-role-grid{grid-template-columns:1fr}.auth-role-card{min-height:105px;display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:12px}.auth-role-card>span{grid-row:span 2}.auth-role-card small{grid-column:2}.role-picker .brand,.role-login .brand{margin-bottom:25px}.role-auth-layout .login-panel{padding:25px}}
+
+
+/* Mobile layout fixes: keep every workspace inside the phone viewport */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+img, canvas, video, iframe {
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  #app, #workspace, .main-area, .page-content,
+  .login-layout, .login-panel, .login-box {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .login-layout { min-height: 100svh; }
+  .login-visual {
+    min-height: 230px;
+    height: auto;
+    gap: 24px;
+  }
+  .visual-copy { padding: 12px 0 0; }
+  .visual-copy h1 { font-size: clamp(38px, 10vw, 54px); letter-spacing: -1.5px; }
+  .login-panel { padding: 20px 14px; }
+  .login-box { padding: 8px 6px; }
+  .login-box h2 { font-size: clamp(25px, 7vw, 32px); }
+  .sidebar { width: 100%; max-width: 100%; }
+  .sidebar nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .nav-item { min-width: 0; overflow-wrap: anywhere; }
+  .main-area { margin-left: 0; width: 100%; }
+  .topbar { width: 100%; min-width: 0; gap: 8px; }
+  .topbar > * { min-width: 0; }
+  .page-content { padding: 20px 12px 32px; }
+  .page-intro, .card-head, .table-tools, .top-actions {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .page-intro h1, .welcome-banner h1, .customer-hero h1 {
+    overflow-wrap: anywhere;
+    font-size: clamp(30px, 8vw, 42px);
+    letter-spacing: -1.2px;
+  }
+  .welcome-banner, .customer-hero, .content-card,
+  .stat-card, .scan-card, .ai-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .role-grid, .form-grid, .customer-actions-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .form-grid > *, .customer-actions-grid > *,
+  .stats-grid > *, .role-grid > * { min-width: 0; }
+  .table-wrap {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table { min-width: 620px; }
+  .table-tools > *, .search-input { width: 100%; max-width: 100%; }
+  input, select, textarea { max-width: 100%; }
+  .btn { max-width: 100%; white-space: normal; }
+  .modal-backdrop { padding: 12px; align-items: flex-start; overflow-y: auto; }
+  .modal, .modal-large, .qr-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100svh - 24px);
+    overflow-y: auto;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  #qrCode, #qrCode img, #qrCode canvas {
+    max-width: 100%;
+    height: auto;
+  }
+  .qr-actions, .modal-actions { flex-wrap: wrap; }
+}
+@media (max-width: 420px) {
+  .stats-grid { grid-template-columns: minmax(0, 1fr); }
+  .sidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-item { justify-content: flex-start; font-size: 11px; }
+  .topbar { padding: 0 12px; }
+  .page-content { padding-left: 10px; padding-right: 10px; }
+  .content-card { padding: 15px; }
+  .auth-role-grid { grid-template-columns: minmax(0, 1fr); }
+  .qr-modal { padding: 16px; }
+}
+
+/* Mobile navigation: keep Sign out visible below the workspace links */
+@media (max-width: 760px) {
+  #workspace .sidebar {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 14px 14px 12px;
+    display: block;
+    overflow: visible;
+  }
+  #workspace .sidebar-brand {
+    display: flex;
+    padding: 0 6px 14px;
+  }
+  #workspace .side-label { padding: 0 7px 9px; }
+  #workspace .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #workspace .nav-item {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px;
+    font-size: 12px;
+  }
+  #workspace .sidebar-bottom {
+    display: block;
+    margin: 9px 0 0;
+  }
+  #workspace .sidebar-help { display: none; }
+  #workspace .sidebar-bottom .logout {
+    display: flex;
+    justify-content: center;
+    border: 1px solid #ffffff45;
+    background: #ffffff16;
+    color: #fff;
+  }
+  #workspace .main-area { margin-left: 0; }
+}
+
+
+/* Farmer search fields: clear, evenly sized controls on desktop and phones */
+#farmerPage .farmer-search-tools {
+  display: flex;
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: 100%;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+#farmerPage .farmer-search-tools .search-input {
+  flex: 1 1 190px;
+  width: auto;
+  min-width: 0;
+  height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #cfe2d4;
+  border-radius: 11px;
+  background: #fff;
+  color: #234d3b;
+  font-size: 13px;
+}
+#farmerPage .farmer-search-tools .search-input::placeholder {
+  color: #718579;
+  opacity: 1;
+}
+#farmerPage .farmer-search-tools .search-input:focus {
+  border-color: #4d9b70;
+  box-shadow: 0 0 0 3px #4d9b7020;
+}
+@media (max-width: 760px) {
+  #farmerPage .card-head {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+  #farmerPage .farmer-search-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    width: 100%;
+  }
+  #farmerPage .farmer-search-tools .search-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    font-size: 14px;
+  }
+}
+
+/* Keep the Sign out action clearly visible beneath mobile navigation */
+@media (max-width: 760px) {
+  #workspace .sidebar {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  #workspace .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  #workspace .sidebar-bottom {
+    display: block !important;
+    width: 100%;
+    margin: 12px 0 0 !important;
+    padding-top: 10px;
+    border-top: 1px solid #ffffff35;
+  }
+  #workspace .sidebar-bottom .logout {
+    display: flex !important;
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+    align-items: center;
+    background: #dfff75;
+    border: 0;
+    border-radius: 11px;
+    color: #064c3d;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  #workspace .sidebar-bottom .logout span {
+    color: #064c3d;
+  }
+}
+
+
+/* Mobile: anchor Sign out at the bottom edge of the navigation screen */
+@media (max-width: 760px) {
+  #workspace .sidebar {
+    min-height: 100svh;
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #workspace .sidebar nav {
+    flex: 0 0 auto;
+  }
+  #workspace .sidebar-bottom {
+    margin-top: auto !important;
+    padding-top: 16px;
+    width: 100%;
+  }
+  #workspace .sidebar-bottom .logout {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+
+
+/* Farmer page sign out appears after the batch calculation note */
+.farmer-signout-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin: 14px 0 0;
+}
+.farmer-signout-wrap .logout {
+  width: 150px;
+  min-height: 46px;
+  justify-content: center;
+  border-radius: 11px;
+  background: #dfff75;
+  color: #064c3d;
+  font-size: 13px;
+  font-weight: 700;
+}
+.farmer-signout-wrap .logout span { color: #064c3d; }
+@media (max-width: 760px) {
+  .farmer-signout-wrap { margin-top: 12px; }
+  .farmer-signout-wrap .logout { width: 100%; min-height: 48px; }
+}
+
+
+/* Final mobile layout: compact navigation and sign out at the end of each workspace page */
+@media (max-width: 760px) {
+  #workspace .sidebar {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 14px !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+  #workspace .sidebar-brand { padding: 0 6px 14px !important; }
+  #workspace .side-label { padding: 0 7px 9px !important; }
+  #workspace .sidebar nav {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    width: 100% !important;
+  }
+  #workspace .sidebar .nav-item {
+    width: 100% !important;
+    min-height: 42px !important;
+    padding: 10px !important;
+  }
+  #workspace .main-area { margin-left: 0 !important; width: 100% !important; }
+  #workspace .sidebar-bottom { display: none !important; }
+
+  /* No artificial full-screen spacer on mobile. */
+  #workspace .sidebar + .main-area { min-height: 0 !important; }
+
+  .page-signout-wrap {
+    width: 100%;
+    margin: 18px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(35,77,59,.14);
+  }
+  .page-signout {
+    width: 100% !important;
+    min-height: 48px;
+    justify-content: center !important;
+    background: #dfff75 !important;
+    color: #064c3d !important;
+    border: 0 !important;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .page-signout span { color: #064c3d !important; }
+}
+
+@media (min-width: 761px) {
+  .page-signout-wrap {
+    width: 100%;
+    margin: 20px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .page-signout {
+    width: 150px !important;
+    margin-left: auto;
+    justify-content: center !important;
+    background: #dfff75 !important;
+    color: #064c3d !important;
+    border: 0 !important;
+  }
+  .page-signout span { color: #064c3d !important; }
+}
