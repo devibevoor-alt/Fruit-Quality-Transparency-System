@@ -44,13 +44,17 @@
           <span class="eyebrow" id="loginRoleEyebrow">FARMER ACCESS</span>
           <h2 id="loginTitle">Farmer login</h2>
           <p class="muted" id="loginSubtitle">Sign in to open your farmer workspace.</p>
+          <div class="auth-mode-switch" role="group" aria-label="Account option">
+            <button type="button" id="showSignIn" class="auth-mode active">Sign in</button>
+            <button type="button" id="showSignUp" class="auth-mode">Sign up</button>
+          </div>
           <form id="loginForm" class="form-stack">
-            <label id="customerNameField" class="hidden">Full name<input id="loginName" type="text" placeholder="Enter your full name"></label>
-            <label>Login ID<input id="userId" type="text" placeholder="Enter your login ID" required></label>
-            <label>Password<div class="password-wrap"><input id="password" type="password" placeholder="Enter your password" required><button type="button" id="togglePassword" class="text-button">Show</button></div></label>
-            <button class="btn btn-primary full" type="submit">Sign in to workspace <span>→</span></button>
+            <label id="signupNameField" class="hidden">Full name<input id="loginName" type="text" placeholder="Enter your full name"></label>
+            <label>Login ID<input id="userId" type="text" placeholder="Create or enter your login ID" required></label>
+            <label>Password<div class="password-wrap"><input id="password" type="password" placeholder="Create or enter your password" required><button type="button" id="togglePassword" class="text-button">Show</button></div></label>
+            <button class="btn btn-primary full" id="authSubmit" type="submit">Sign in to workspace <span>→</span></button>
           </form>
-          <div class="login-hint"><span class="hint-icon">i</span><span>Enter the login details for the selected role.</span></div>
+          <div class="login-hint"><span class="hint-icon">i</span><span id="authHint">Sign in with your registered account for this role.</span></div>
         </div>
       </div>
     </section>
@@ -110,7 +114,7 @@
           </div>
           <div id="qualityReport" class="content-card report-card hidden"></div>
           <div class="content-card reviews-card"><div class="card-head"><div><span class="eyebrow">COMMUNITY VOICES</span><h2>Customer reviews</h2><p class="muted">Share your experience with a fruit batch.</p></div><div class="rating-summary" id="ratingSummary">— <small>Average rating</small></div></div>
-            <form id="reviewForm" class="review-form"><label>Signed-in customer<input id="reviewName" required placeholder="Name" readonly></label><label>Fruit name<input id="reviewFruit" required placeholder="e.g. Apple"></label><label>Fruit / Batch ID<input id="reviewBatch" placeholder="Optional"></label><label>Rating<select id="reviewRating"><option value="5">★★★★★ · Excellent</option><option value="4">★★★★ · Good</option><option value="3">★★★ · Average</option><option value="2">★★ · Fair</option><option value="1">★ · Poor</option></select></label><label class="review-comment">Your review<textarea id="reviewComment" rows="2" required placeholder="How was the fruit?"></textarea></label><button class="btn btn-primary">Submit review</button></form><div id="reviewsList" class="reviews-list"></div>
+            <form id="reviewForm" class="review-form"><label>Signed-in customer<input id="reviewName" required placeholder="Name" readonly></label><label>Fruit name<input id="reviewFruit" required placeholder="e.g. Banana"></label><label>Fruit / Batch ID<input id="reviewBatch" placeholder="Optional"></label><label>Rating<select id="reviewRating"><option value="5">★★★★★ · Excellent</option><option value="4">★★★★ · Good</option><option value="3">★★★ · Average</option><option value="2">★★ · Fair</option><option value="1">★ · Poor</option></select></label><label class="review-comment">Your review<textarea id="reviewComment" rows="2" required placeholder="How was the fruit?"></textarea></label><button class="btn btn-primary">Submit review</button></form><div id="reviewsList" class="reviews-list"></div>
           </div>
           <div class="page-signout-wrap"><button class="nav-item logout page-signout" type="button"><span>↪</span> Sign out</button></div>
         </section>
@@ -123,7 +127,7 @@
       <form id="batchForm">
         <input type="hidden" id="editingId">
         <div class="form-section"><h3><span>01</span> Fruit information</h3><div class="form-grid">
-          <label>Fruit ID<input id="fruitId" readonly></label><label>Fruit name<input id="fruitName" required placeholder="e.g. Apple"></label><label>Fruit variety<input id="fruitVariety" required placeholder="e.g. Royal Gala"></label><label>Supplier / Farmer name<input id="supplier" required placeholder="Farmer name"></label><label>Batch number<input id="batchNumber" required placeholder="e.g. BT-2026-01"></label><label>Quantity available (kg)<input id="quantity" type="number" min="1" required placeholder="500"></label>
+          <label>Fruit ID<input id="fruitId" readonly></label><label>Fruit name<select id="fruitName" required><option value="">Select fruit</option><option value="Banana">Banana</option><option value="Mango">Mango</option></select></label><label>Fruit variety<input id="fruitVariety" required placeholder="e.g. Royal Gala"></label><label>Supplier / Farmer name<input id="supplier" required placeholder="Farmer name"></label><label>Batch number<input id="batchNumber" required placeholder="e.g. BT-2026-01"></label><label>Quantity available (kg)<input id="quantity" type="number" min="1" required placeholder="500"></label>
         </div></div>
         <div class="form-section"><h3><span>02</span> Quality information</h3><div class="form-grid">
           <label>Shelf life<input id="shelfLife" required placeholder="e.g. 10 days"></label><label>Packaging date<input id="packagingDate" type="date" required></label><label>Storage temperature (°C)<input id="storageTemp" type="number" step="0.1" required placeholder="4"></label><label>Freshness<select id="freshness"><option>Very fresh</option><option>Fresh</option><option>Moderate</option></select></label><label>Sweetness (average °Bx)<input id="sweetness" type="number" step="0.1" readonly placeholder="Calculated below"></label><label>Quality grade<select id="qualityGrade"><option value="A">Grade A</option><option value="B">Grade B</option><option value="C">Grade C</option></select></label>
