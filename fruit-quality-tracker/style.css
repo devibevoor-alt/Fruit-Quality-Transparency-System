@@ -469,3 +469,10 @@ img, canvas, video, iframe {
   }
   .page-signout span { color: #064c3d !important; }
 }
+
+/* Sign-in / sign-up switch */
+.auth-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;background:#edf4eb;border-radius:12px;margin:22px 0 4px}
+.auth-mode{border:0;border-radius:9px;padding:11px;background:transparent;color:#607567;font-weight:700}
+.auth-mode.active{background:#fff;color:#234d3b;box-shadow:0 3px 12px #234d3b16}
+.role-login .form-stack{margin-top:17px}
+@media(max-width:760px){.auth-mode-switch{margin-top:18px}.role-login{max-height:none}}
